@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-082230-1778-StraightSegmentThrackleBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "65aba5de69a3aab4038e131262614b84c8c0e46ffdf80ebf9a6ea15ceccf2215",
+      "source": {
+        "revision": "4e2a2b558f4cf1d99ace4dc6546c3eab31a05708",
+        "path": "README.md",
+        "sha256": "b7c204645317ee261a4cfece63d57ff715f9bd78df5bda61f45d50ad0c11fe89",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problem 30, Partial results, straight segments",
+        "prior_credit": "Keszegh and Simon credit the straight-line case to Erdős and cite a second proof by Perles in Pach and Sterling."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every plane thrackle drawn with straight segments has $m\\le n$.",
+          "title": "The edge bound for straight-line thrackles",
+          "value": "The linear case admits a local degree argument."
+        },
+        "zh": {
+          "statement": "若平面单交图的每条边都是直线段，则 $m\\le n$。",
+          "title": "直线段单交图的边数上界",
+          "value": "直线段情形可以用局部度数论证。"
+        }
+      }
+    }
+  }
 }
