@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "straight-line",
+      "id": "segment",
+      "lean_fragment": "(1 - t) • p (a i) + t • p (b i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture",
+      "id": "bound",
+      "lean_fragment": "m ≤ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4e2a2b558f4cf1d99ace4dc6546c3eab31a05708",
+  "reading": {
+    "en": {
+      "contribution": "The linear case admits a local degree argument.",
+      "credit": "Keszegh and Simon credit the straight-line case to Erdős and cite a second proof by Perles in Pach and Sterling.",
+      "motivation": "Delete vertices of degree at most one. At a remaining vertex v, take any neighbor u. A second edge from u lies on one side of the line vu and meets all other edges from v. Thus all other rays at v lie on that side. In an angular interval of length less than a half turn only the two extreme rays can have this property. The remaining graph has degree at most two, and restoring vertices preserves the bound.",
+      "statement": "Every plane thrackle drawn with straight segments has $m\\le n$.",
+      "title": "The edge bound for straight-line thrackles"
+    },
+    "zh": {
+      "contribution": "直线段情形可以用局部度数论证。",
+      "credit": "Keszegh 和 Simon 将直线段情形归于 Erdős，并指出 Pach 和 Sterling 记载了 Perles 的另一证明。",
+      "motivation": "逐次删去度至多为一的顶点。对余图中顶点 v 的任一邻点 u，从 u 出发的另一条边位于直线 vu 的一侧，并与从 v 出发的其余边相交，所以这些射线均在同一侧。小于半周的角区间内只有两条极端射线可能满足此条件，故余图的度至多为二。恢复已删顶点仍满足上界。",
+      "statement": "若平面单交图的每条边都是直线段，则 $m\\le n$。",
+      "title": "直线段单交图的边数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-082230-1778-StraightSegmentThrackleBound",
+  "review_scope": {
+    "boundary_cases": "An empty remainder is allowed. If it is nonempty, each remaining neighbor supplies another edge. The transverse tangents ensure no two incident rays are collinear.",
+    "correspondence": {
+      "conclusion": "Every plane thrackle drawn with straight segments has $m\\le n$.",
+      "correspondence": "Delete vertices of degree at most one. At a remaining vertex v, take any neighbor u. A second edge from u lies on one side of the line vu and meets all other edges from v. Thus all other rays at v lie on that side. In an angular interval of length less than a half turn only the two extreme rays can have this property. The remaining graph has degree at most two, and restoring vertices preserves the bound.",
+      "definitions": "The endpoints are ordered by label and their ordered pairs are unique. Injectivity on the closed interval makes unique parameter pairs equivalent to unique common points. Tangent vectors are nonzero and never proportional at a meeting. Only the interval is drawn. Smooth continuation beyond its endpoints imposes no global incidence conditions.",
+      "hypotheses": "Draw a finite simple graph with $n$ distinct vertices and $m$ edges in the real plane. Edges are regular smooth simple arcs avoiding vertices in their interiors. Each pair meets exactly once, with distinct tangent lines, including at shared endpoints. All arcs are straight segments.",
+      "reviewer": "site-review-sk7L11-BZpJ4Ze6aY1nUmJSiwk1tD9bv332-VGulF78",
+      "scope": "Each interval parametrization is the affine interpolation between its endpoints. A straight segment can always use this parametrization. The extremal-ray argument only uses distinct incident directions and the single-meeting condition. Coercing the top extended natural into WithTop gives smoothness at every finite order. See Mathlib, ContDiff/FTaylorSeries.lean, lines 118–120. Continue each regular arc slightly past its endpoints in local coordinates. Multiply its ambient coordinates by a smooth cutoff equal to one near the closed interval and supported inside the extension. Extending by zero then gives a smooth map on the real line with the same drawing and tangents.",
+      "source_statement": "Every plane thrackle drawn with straight segments has $m\\le n$."
+    },
+    "dependencies": "Finite types, real arithmetic, smoothness and derivatives of curves in real product spaces.",
+    "domains": "Finite indices for vertices and edges, real parameters in the closed unit interval, real coordinate pairs in the plane.",
+    "nonvacuity": "Place any finite set of distinct points on a line and take no edges. A single segment also works when there are at least two vertices. Three noncollinear vertices joined as a triangle attain equality in Conway’s inequality.",
+    "preparer": "site-publication-4e2a2b558f4cf1d99ace4dc6546c3eab31a05708",
+    "reviewer": "site-review-sk7L11-BZpJ4Ze6aY1nUmJSiwk1tD9bv332-VGulF78",
+    "source_sha256": "b7c204645317ee261a4cfece63d57ff715f9bd78df5bda61f45d50ad0c11fe89",
+    "target_digest": "65aba5de69a3aab4038e131262614b84c8c0e46ffdf80ebf9a6ea15ceccf2215"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Problem 30, Partial results, straight segments",
+    "path": "README.md",
+    "prior_credit": "Keszegh and Simon credit the straight-line case to Erdős and cite a second proof by Perles in Pach and Sterling.",
+    "revision": "4e2a2b558f4cf1d99ace4dc6546c3eab31a05708",
+    "sha256": "b7c204645317ee261a4cfece63d57ff715f9bd78df5bda61f45d50ad0c11fe89"
+  },
+  "source_digest": "b7c204645317ee261a4cfece63d57ff715f9bd78df5bda61f45d50ad0c11fe89",
+  "sources": {
+    "README.md": {
+      "sha256": "b7c204645317ee261a4cfece63d57ff715f9bd78df5bda61f45d50ad0c11fe89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.ContDiff.Basic\nimport Mathlib.Analysis.Calculus.Deriv.Basic\n\nabbrev P30 := ℝ × ℝ\n\ndef drawing30 {n m : ℕ} (p : Fin n → P30) (a b : Fin m → Fin n)\n    (c : Fin m → ℝ → P30) : Prop :=\n  Function.Injective p ∧ (∀ i, a i < b i) ∧\n  Function.Injective (fun i => (a i, b i)) ∧\n  (∀ i, c i 0 = p (a i) ∧ c i 1 = p (b i) ∧\n    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (c i) ∧ Set.InjOn (c i) (Set.Icc 0 1) ∧\n    (∀ t ∈ Set.Icc (0 : ℝ) 1, deriv (c i) t ≠ 0) ∧\n    ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ v, c i t ≠ p v) ∧\n  ∀ i j, i ≠ j →\n    (∃! z : ℝ × ℝ, z.1 ∈ Set.Icc (0 : ℝ) 1 ∧ z.2 ∈ Set.Icc (0 : ℝ) 1 ∧\n      c i z.1 = c j z.2) ∧\n    ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ u ∈ Set.Icc (0 : ℝ) 1, c i t = c j u →\n      ∀ r : ℝ, deriv (c i) t ≠ r • deriv (c j) u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (p : Fin n → P30) (a b : Fin m → Fin n) (c : Fin m → ℝ → P30),\n    drawing30 p a b c →\n    (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) 1,\n      c i t = (1 - t) • p (a i) + t • p (b i)) → m ≤ n",
+    "state": "preparing",
+    "target_digest": "65aba5de69a3aab4038e131262614b84c8c0e46ffdf80ebf9a6ea15ceccf2215"
+  },
+  "target_id": "proposition"
+}
