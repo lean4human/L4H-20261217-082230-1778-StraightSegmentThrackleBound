@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "孤点不增加边数，三角形给出三点三边，端点处仍需满足横截条件。",
+      "clause": "segment",
+      "conclusion": "边数不超过顶点数，不限制顶点是否都处在凸包边界上。",
+      "definitions": "按端点的仿射组合参数化线段，参数为零和一时分别得到两个端点。 本条依据为 (1 - t) • p (a i) + t • p (b i)。",
+      "dependencies": "旋转避开有限多个垂直方向后，每条线段均对横坐标单调。",
+      "hypotheses": "保留平面单交条件，任意不同的边只允许一次相交且切线有别。",
+      "nonvacuity": "非共线三点的三个连接线段在各自端点相交，构成一个合法实例。",
+      "quantifiers": "任取每条边在整个闭单位区间都是线性插值的平面单交图。",
+      "scope_and_credit": "文献第二页明确区分直线与一般曲线，并给出了原证明及另一证明出处。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "孤点不增加边数，三角形给出三点三边，端点处仍需满足横截条件。",
+      "clause": "bound",
+      "conclusion": "边数不超过顶点数，不限制顶点是否都处在凸包边界上。",
+      "definitions": "按端点的仿射组合参数化线段，参数为零和一时分别得到两个端点。 本条依据为 m ≤ n。",
+      "dependencies": "旋转避开有限多个垂直方向后，每条线段均对横坐标单调。",
+      "hypotheses": "保留平面单交条件，任意不同的边只允许一次相交且切线有别。",
+      "nonvacuity": "非共线三点的三个连接线段在各自端点相交，构成一个合法实例。",
+      "quantifiers": "任取每条边在整个闭单位区间都是线性插值的平面单交图。",
+      "scope_and_credit": "文献第二页明确区分直线与一般曲线，并给出了原证明及另一证明出处。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2394ccdbd1bbcb94404d9d8258a266ce4d317c2042a3fef86fb478c707263e9a",
+  "repository": "lean4human/L4H-20261217-082230-1778-StraightSegmentThrackleBound",
+  "reviewer_operation": "site-review-sk7L11-BZpJ4Ze6aY1nUmJSiwk1tD9bv332-VGulF78",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "任取每条边在整个闭单位区间都是线性插值的平面单交图。按端点的仿射组合参数化线段，参数为零和一时分别得到两个端点。保留平面单交条件，任意不同的边只允许一次相交且切线有别。边数不超过顶点数，不限制顶点是否都处在凸包边界上。孤点不增加边数，三角形给出三点三边，端点处仍需满足横截条件。非共线三点的三个连接线段在各自端点相交，构成一个合法实例。旋转避开有限多个垂直方向后，每条线段均对横坐标单调。文献第二页明确区分直线与一般曲线，并给出了原证明及另一证明出处。Keszegh 与 Simon 第2页指出直线情形的证明出处。有限条直线段可同时旋转至非垂直，故落入横坐标单调的已证情形。",
+  "source_digest": "b7c204645317ee261a4cfece63d57ff715f9bd78df5bda61f45d50ad0c11fe89",
+  "target_id": "proposition"
+}
